@@ -1,0 +1,20 @@
+Stardust for Mac · 0.2.0
+Apple silicon · macOS 14+
+
+1. 退出「系统设置」。升级时请先备份原有的 Stardust.saver。
+2. 双击 Stardust.saver，按 macOS 提示安装。请只安装一份。
+3. 在「系统设置」中搜索「屏幕保护程序」，选择 Stardust 并预览。
+4. 卸载时，先选用其他屏保，再从安装位置移走 Stardust.saver。
+   用户目录为 ~/Library/Screen Savers/，系统目录为 /Library/Screen Savers/。
+
+本版使用本地临时签名，未经 Apple 公证。macOS 可能会阻止下载的插件。
+如果无法安装，可从下方仓库按 README 在本机编译，无需关闭系统安全保护。
+
+This build is ad hoc signed and has not been notarized by Apple.
+Open Stardust.saver to install it, then select Stardust in Screen Saver
+settings. If macOS blocks the download, follow the local build instructions.
+
+https://github.com/karas-0401/Stardust-for-Mac
+
+Required Notice: Copyright (c) 2026 Karas (https://karas.studio)
+https://polyformproject.org/licenses/noncommercial/1.0.0
