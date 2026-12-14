@@ -1,34 +1,40 @@
 # Stardust for Mac
 
-一粒星尘会游向哪里？放下鼠标，看它在七个星系间觅食、成长，最后在宁静星云里慢慢缩回一粒光。
+**English** · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)
 
-[下载 0.2.0 屏保](https://github.com/karas-0401/Stardust-for-Mac/releases/download/v0.2.0/Stardust-0.2.0.zip) · [发布记录](https://github.com/karas-0401/Stardust-for-Mac/releases) · [在网页里玩星尘](https://karas.studio/lab/stardust)
+I spent many happy hours playing *flOw* on my PSP. That game inspired me to make Stardust as a tribute to Jenova Chen (陈星汉).
 
-![Stardust 封面插画](assets/poster.webp)
+[Download the screen saver (0.2.0)](https://github.com/karas-0401/Stardust-for-Mac/releases/download/v0.2.0/Stardust-0.2.0.zip) · [Releases](https://github.com/karas-0401/Stardust-for-Mac/releases) · [Play Stardust on the web](https://karas.studio/lab/stardust) · [Cover art](assets/poster.webp)
 
-**Apple 芯片 Mac · macOS 14 及以上 · 离线运行 · 无声 · 非商业使用**
+<p align="center">
+  <img src="assets/ice.gif" width="32%" alt="A tiny swimmer approaches golden prey in an icy blue nebula">
+  <img src="assets/fire.gif" width="32%" alt="A glowing swimmer turns to chase a creature in a fiery red nebula">
+  <img src="assets/calm.gif" width="32%" alt="A flower-like creature spins and drifts through a quiet nebula">
+</p>
 
-## 安装
+**Mac with Apple silicon · macOS 14 or later · Offline · Silent · Noncommercial use**
 
-1. 下载上面的 ZIP，解压后打开 `Stardust for Mac` 文件夹。升级前请退出「系统设置」并备份旧版。
-2. 双击 `Stardust.saver`，按 macOS 提示安装。
-3. 在「系统设置」中搜索「屏幕保护程序」，选择 Stardust 并预览。
+## Installation
 
-这是一个使用本地临时签名的试用版，未经 Apple 公证。macOS 可能会拦截下载的插件。遇到这种情况，可以按下方步骤在本机编译。请保留系统的安全保护。
+1. Download the ZIP file, extract it and open the `Stardust for Mac` folder. If you’re upgrading, quit System Settings and back up your current screen saver first.
+2. Double-click `Stardust.saver` and follow the macOS installation prompts.
+3. Search for “Screen Saver” in System Settings, select Stardust and preview it.
 
-卸载时，先选择其他屏保，再从 `~/Library/Screen Savers/` 或 `/Library/Screen Savers/` 移走安装的 `Stardust.saver`。
+This preview build is ad hoc signed and has not been notarized by Apple. If macOS blocks it, you can build it locally using the instructions below. Leave your system’s security protections enabled.
 
-## 运行效果
+To uninstall, select another screen saver, then move `Stardust.saver` out of `~/Library/Screen Savers/` or `/Library/Screen Savers/`, depending on where you installed it.
 
-- 每次启动随机选择一个星系和起始等级，偶尔从大爆炸开始。开启「减少动态效果」时跳过大爆炸。
-- 主角会自动觅食、进化并进入下一个星系。捕食时主角会短暂停顿，周围的星尘仍在移动。
-- 每秒模拟 60 步，目标帧率为 30 fps。画面由 WebGL 2 实时生成，无需联网、登录或操作。
-- 同一屏保进程中的多个全屏视图共享一份模拟和同一帧画面。16∶9 的画面居中填满屏幕，显示器比例不同时边缘会有裁切。独立进程间不共享画面，设置预览也单独运行。
-- 多屏从 1920×1080 开始，负载持续偏高时逐档降至 1600×900 或 1280×720，恢复后逐档提升。
+## How it works
 
-## 从源码构建
+- Each session starts in one of seven galaxies at a random level. Occasionally it opens with the Big Bang. Turning on Reduce Motion skips that sequence.
+- The little swimmer finds food, grows and moves on to the next galaxy on its own. It pauses briefly with each bite while the stardust around it keeps moving.
+- WebGL 2 renders the scene in real time. The simulation runs at 60 steps per second and targets 30 fps. No connection, account or input is required.
+- Full-screen views in the same screen saver process share one simulation and display the same frame. The 16∶9 image fills each display from the center, cropping the edges on other aspect ratios. Separate processes and the System Settings preview run independently.
+- With multiple displays, rendering starts at 1920×1080. Under sustained load it steps down to 1600×900, then 1280×720. It steps back up as the load eases.
 
-需要 Apple 芯片 Mac、Xcode 工具链、Node.js 24 和 npm。克隆仓库后运行以下命令。
+## Build from source
+
+You’ll need a Mac with Apple silicon, the Xcode toolchain, Node.js 24 and npm.
 
 ```sh
 git clone https://github.com/karas-0401/Stardust-for-Mac.git
@@ -38,16 +44,16 @@ npm run check
 npm run build
 ```
 
-构建产物为 `out/Stardust.saver` 和 `out/Stardust-0.2.0.zip`，构建过程不会安装插件。
+The build creates `out/Stardust.saver` and `out/Stardust-0.2.0.zip` without installing the screen saver.
 
-运行 `npm test` 可重新构建并从 ZIP 中加载插件，检查本地签名、许可文件、画面更新、多屏同步、模拟睡眠唤醒和高负载降档。测试需要登录图形桌面，会在临时目录中保留测试截图。实际锁屏效果需在系统中另行试用。
+While logged in to the macOS desktop, run `npm test` to rebuild and load the plug-in from the ZIP. It checks the local signature, license files, frame updates, display synchronization, simulated sleep and wake, and resolution changes under load. The test saves screenshots in a temporary directory. Check the actual Lock Screen separately on your Mac.
 
-[原生屏保视图](native/ScreenSaver.m) 负责计时和多屏显示。[场景入口](src/scene.ts) 驱动[生物模拟](src/simulation.ts)与[绘制](src/renderer.ts)。七个星系的生物造型在 [src/beings](src/beings) 中。
+The [native view](native/ScreenSaver.m) handles timing and multiple displays. The [scene entry point](src/scene.ts) drives the [simulation](src/simulation.ts) and [renderer](src/renderer.ts). The creatures of all seven galaxies live in [src/beings](src/beings).
 
-## 许可与署名
+## License and attribution
 
 Required Notice: Copyright (c) 2026 Karas (https://karas.studio)
 
-本项目按 [PolyForm Noncommercial License 1.0.0](LICENSE) 公开源码。欢迎个人使用、学习、非商业改编和分享。商业用途请事先联系 [Karas](https://karas.studio) 另行取得授权。
+The source is available under the [PolyForm Noncommercial License 1.0.0](LICENSE). You’re welcome to use it personally, study it, and adapt or share it for noncommercial purposes. For commercial use, contact [Karas](https://karas.studio) in advance for a separate license.
 
-分发全部或部分内容（含修改版）时，请将 [NOTICE](NOTICE) 中的 `Required Notice:` 署名行和许可全文或[许可链接](https://polyformproject.org/licenses/noncommercial/1.0.0) 一并交给接收者。具体条件以许可原文为准。此许可仅适用于本项目，不涵盖 karas.studio 上的其他作品。第三方组件保留各自的许可。
+When distributing all or part of this project, including modified versions, give recipients the `Required Notice:` line from [NOTICE](NOTICE) and the full license text or [a link to it](https://polyformproject.org/licenses/noncommercial/1.0.0). The license text governs and applies only to this project. Other works on karas.studio are excluded. Third-party components retain their own licenses.
